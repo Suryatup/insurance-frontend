@@ -3,6 +3,7 @@ import { Box, IconButton, Typography, Avatar, Badge } from "@mui/material";
 import { Menu as MenuIcon, Close as CloseIcon } from "@mui/icons-material";
 import { styled } from "@mui/material/styles";
 import { motion } from "framer-motion";
+import AppComponent from "../App";
 
 import logo from "../assets/logoo.png";
 
@@ -11,10 +12,13 @@ const ClickableBox = styled(Box)(() => ({
   "&:hover": { opacity: 0.8 }
 }));
 
-export default function AppBarTop({ drawerOpen, toggleDrawer, setActiveSection }) {
+export default function AppBarTop(props) {
+  const { drawerOpen, toggleDrawer, setActiveSection,userName } = props;
   const [scrolled, setScrolled] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [isMenuHovered, setIsMenuHovered] = useState(false);
+  
+  
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,11 +26,9 @@ export default function AppBarTop({ drawerOpen, toggleDrawer, setActiveSection }
       setScrollY(currentScrollY);
       setScrolled(currentScrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
   // Animated gradient based on scroll
   const getBackground = () => {
     if (!scrolled) return "transparent";
@@ -143,52 +145,52 @@ export default function AppBarTop({ drawerOpen, toggleDrawer, setActiveSection }
         {/* LEFT — MENU + BRAND */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 2, position: "relative", zIndex: 1 }}>
           <motion.div
-  whileHover={{ scale: 1.1 }}
-  whileTap={{ scale: 0.95 }}
->
-  <IconButton
-    onClick={toggleDrawer}
-    onMouseEnter={() => setIsMenuHovered(true)}
-    onMouseLeave={() => setIsMenuHovered(false)}
-    sx={{
-      color: scrolled ? "#ffffffff" : "#ffffffff",
-      width: 40, // Add width
-      height: 40,
-      minWidth: 40, // Ensure minimum width
-      minHeight: 40, // Ensure minimum height
-      background: scrolled 
-        ? "rgba(30, 28, 28, 0.25)" 
-        : "rgba(10, 19, 60, 0.2)",
-      transition: "all 0.3s ease",
-      border: scrolled
-        ? "1px solid rgba(102, 126, 234, 0.3)"
-        : "1px solid rgba(102, 126, 234, 0.2)",
-      borderRadius: "50%", // Explicitly set border radius
-      display: "flex", // Ensure flex display
-      alignItems: "center", // Center vertically
-      justifyContent: "center", // Center horizontally
-      "&:hover": {
-        background: scrolled 
-          ? "rgba(102, 126, 234, 0.3)" 
-          : "rgba(102, 126, 234, 0.25)",
-        transform: "scale(1.1)",
-        boxShadow: "0 0 20px rgba(102, 126, 234, 0.4)"
-      }
-    }}
-  >
-    <motion.div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center"
-      }}
-      animate={{ rotate: isMenuHovered ? (drawerOpen ? -180 : 180) : 0 }}
-      transition={{ type: "spring", stiffness: 300 }}
-    >
-      {drawerOpen ? <CloseIcon /> : <MenuIcon />}
-    </motion.div>
-  </IconButton>
-</motion.div>
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <IconButton
+              onClick={toggleDrawer}
+              onMouseEnter={() => setIsMenuHovered(true)}
+              onMouseLeave={() => setIsMenuHovered(false)}
+              sx={{
+                color: scrolled ? "#ffffffff" : "#ffffffff",
+                width: 40, // Add width
+                height: 40,
+                minWidth: 40, // Ensure minimum width
+                minHeight: 40, // Ensure minimum height
+                background: scrolled
+                  ? "rgba(30, 28, 28, 0.25)"
+                  : "rgba(10, 19, 60, 0.2)",
+                transition: "all 0.3s ease",
+                border: scrolled
+                  ? "1px solid rgba(102, 126, 234, 0.3)"
+                  : "1px solid rgba(102, 126, 234, 0.2)",
+                borderRadius: "50%", // Explicitly set border radius
+                display: "flex", // Ensure flex display
+                alignItems: "center", // Center vertically
+                justifyContent: "center", // Center horizontally
+                "&:hover": {
+                  background: scrolled
+                    ? "rgba(102, 126, 234, 0.3)"
+                    : "rgba(102, 126, 234, 0.25)",
+                  transform: "scale(1.1)",
+                  boxShadow: "0 0 20px rgba(102, 126, 234, 0.4)"
+                }
+              }}
+            >
+              <motion.div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center"
+                }}
+                animate={{ rotate: isMenuHovered ? (drawerOpen ? -180 : 180) : 0 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                {drawerOpen ? <CloseIcon /> : <MenuIcon />}
+              </motion.div>
+            </IconButton>
+          </motion.div>
 
           <ClickableBox onClick={() => setActiveSection("dashboard")}>
             <motion.div
@@ -199,18 +201,11 @@ export default function AppBarTop({ drawerOpen, toggleDrawer, setActiveSection }
                 variant="h5"
                 fontWeight={700}
                 sx={{
+                  color: "black", // this will now apply correctly
                   fontFamily: "'Quicksand', sans-serif",
                   letterSpacing: "1.2px",
-                  background: scrolled
-                    ? "linear-gradient(90deg, #667eea, #764ba2, #f99c2c, #667eea)"
-                    : "linear-gradient(90deg, #ffffff, #ffffff, #f99c2c, #ffffff)",
-                  backgroundSize: "300% auto",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  animation: scrolled ? "textShine 4s infinite linear" : "none",
                   transition: "all 0.4s ease",
                   position: "relative",
-                  textShadow: scrolled ? "0 2px 10px rgba(102, 126, 234, 0.3)" : "none",
                   "&::after": {
                     content: '""',
                     position: "absolute",
@@ -356,7 +351,7 @@ export default function AppBarTop({ drawerOpen, toggleDrawer, setActiveSection }
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.4, type: "spring" }}
                   >
-                    AM
+                    {userName.slice(0, 2).toUpperCase()}
                   </motion.span>
                 </Avatar>
 
@@ -393,7 +388,7 @@ export default function AppBarTop({ drawerOpen, toggleDrawer, setActiveSection }
                     fontSize: "1rem"
                   }}
                 >
-                  AANDA MUTHU
+                 {userName.toUpperCase()}
                 </Typography>
               </Box>
             </Box>

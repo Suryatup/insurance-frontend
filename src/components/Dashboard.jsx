@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Box, Card, Typography, Button, Fab } from "@mui/material";
 import { motion } from "framer-motion";
-import dash from "../assets/Dash.jpg";
+import dash from "../assets/GW_BK2.jpg";
 import Statistics from "./Statistics";
 import TodoPanel from "./TodoPanel";
 import PlaylistAddCheckIcon from "@mui/icons-material/PlaylistAddCheck";

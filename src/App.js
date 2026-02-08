@@ -71,6 +71,8 @@ function App() {
   const [loggedUserType, setLoggedUserType] = useState(null);
   const [page, setPage] = useState(0);
   const rowsPerPage = 10;
+  const [userName, setUserName] = useState("");
+
 
   //Login
   const handleLoginSuccess = () => {
@@ -126,8 +128,10 @@ function App() {
 
   //fetch user in db
   useEffect(() => {
-    fetchCustomers();
-  }, []);
+    const token = localStorage.getItem("token");
+     fetchCustomers();
+     console.log(token)
+  }, [activeSection]);
 
   const fetchCustomers = async () => {
     try {
@@ -377,7 +381,7 @@ function App() {
   };
 
   if (!isLoggedIn) {
-    return <LoginPage onLoginSuccess={handleLoginSuccess} />;
+    return <LoginPage onLoginSuccess={handleLoginSuccess} setUserName={setUserName}/>;
   }
 
   return (
@@ -407,6 +411,7 @@ function App() {
           drawerOpen={drawerOpen}
           toggleDrawer={toggleDrawer}
           setActiveSection={setActiveSection}
+          userName={userName}
         />
 
         {/* Sidebar */}

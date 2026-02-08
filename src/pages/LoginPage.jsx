@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import axios from "axios";
 import {
   Box,
   Paper,
@@ -8,6 +9,7 @@ import {
   Alert,
   InputAdornment,
   Container,
+  AppBar,
 } from '@mui/material';
 import {
   EmailOutlined,
@@ -19,11 +21,17 @@ import {
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import poster from "../assets/poster.png";
+import AppBarTop from "../components/AppBar";
+
+
+const API_BASE_URL = process.env.REACT_APP_GATEWAY_BASE_URL;
+const API = axios.create({
+  baseURL: API_BASE_URL
+});
 
 const MotionPaper = motion.create(Paper);
 const MotionBox = motion.create(Box);
-
-const LoginPage = ({ onLoginSuccess }) => {
+const LoginPage = ({ onLoginSuccess ,setUserName}) => {
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -61,15 +69,34 @@ const LoginPage = ({ onLoginSuccess }) => {
 
     await new Promise(r => setTimeout(r, 800));
 
-    if (
-      formData.email === adminCredentials.email &&
-      formData.password === adminCredentials.password
-    ) {
-      onLoginSuccess("admin");
-    } else {
-      setError("Invalid email or password");
-      setIsLoading(false);
+    // if (
+    //   formData.email === adminCredentials.email &&
+    //   formData.password === adminCredentials.password
+    // ) {
+    //   onLoginSuccess("admin");
+    // } else {
+    //   setError("Invalid email or password");
+    //   setIsLoading(false);
+    // }
+    var loginJson={
+    "userName":formData.userName,
+    "passWord":formData.password 
     }
+     API.post("/auth/login",loginJson).then((responce)=>{
+      if(responce){
+         console.log(responce)
+         setUserName(responce.data.userName);
+         localStorage.setItem("token", responce.data.token);
+         onLoginSuccess("admin");
+      }
+      }) .catch(err => {
+    if (err.response) {
+     setError("Invalid UserName or password");
+      setIsLoading(false);    } 
+    else {
+      console.error("Network error", err.message);
+    }
+  });
   };
 
   return (
@@ -350,9 +377,9 @@ const LoginPage = ({ onLoginSuccess }) => {
               >
                 <TextField
                   fullWidth
-                  name="email"
-                  label="Admin Email"
-                  value={formData.email}
+                  name="userName"
+                  label="UserName"
+                  value={formData.userName}
                   onChange={handleChange}
                   margin="normal"
                   required
